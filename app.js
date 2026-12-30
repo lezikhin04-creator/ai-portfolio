@@ -59,8 +59,8 @@ function projects() {
       "NovaMarket",
       "RAG · Python · SQLite",
       tr(
-        "Помощник поддержки, который находит правила возврата и сверяет их с заказом.",
-        "Support tool that checks refund policies against order details.",
+        "Оператор видит сумму возврата и пункт правил, на который можно сослаться в ответе клиенту.",
+        "Support agents see the refund amount and the policy clause they can cite in their reply.",
       ),
       "refund",
       tr(
@@ -83,8 +83,8 @@ function projects() {
       "In App Builder",
       "iOS · Swift · MCP",
       tr(
-        "Подключение 183 интеграций для конструктора приложений.",
-        "Connecting 183 integrations to an app builder.",
+        "К языковой модели (LLM) можно подключить рабочие инструменты из каталога с 183 интеграциями.",
+        "App creators can give a language model access to tools from a catalog of 183 integrations.",
       ),
       "",
       tr(
@@ -107,8 +107,8 @@ function projects() {
       tr("От ларька до сети", "From Kiosk to Chain"),
       "OpenCode · JavaScript",
       tr(
-        "Экономическая игра, созданная с ИИ. От первой закупки до сети из трёх магазинов.",
-        "An AI-assisted retail simulation from the first purchase to a chain of three stores.",
+        "Игра про торговлю, созданная с помощью ИИ. Можно менять цены и сразу видеть, как это влияет на спрос и выручку.",
+        "An AI-assisted retail game where players can change prices and see how demand and revenue respond.",
       ),
       "game",
       tr(
@@ -135,8 +135,8 @@ function projects() {
       "Vector One",
       "React · Three.js",
       tr(
-        "Интерактивная разборка компьютера при прокрутке.",
-        "A scroll-driven PC teardown.",
+        "Покупатель может разобрать компьютер в 3D и увидеть, где находится каждая деталь.",
+        "Shoppers can take a PC apart in 3D and see where each component fits.",
       ),
       "vector",
       "",
@@ -150,8 +150,8 @@ function projects() {
       tr("Кабинет покупателя", "Buyer workspace"),
       "Frontend · UI",
       tr(
-        "Путь от заявки до предложений поставщиков и счёта в одном интерфейсе.",
-        "A single view of a request, supplier offers and invoice.",
+        "Покупатель видит статус заявки и может сверить предложения поставщиков с исходным списком товаров.",
+        "Buyers can track a request and check supplier offers against the original item list.",
       ),
       "buyer",
       "",
@@ -168,18 +168,18 @@ function projects() {
       "Frontend · Web",
       tr(
         [
-          "Ювелирный магазин для розничных и оптовых покупателей.",
-          "Городской гид с поиском мест и бронированием экскурсий.",
-          "Каталог одежды с выбором размера и оформлением заказа.",
-          "Интернет-магазин с доставкой питьевой воды.",
-          "Сайт агентства с услугами, тарифами и портфолио.",
+          "Покупатель может сравнить украшения в избранном, рассмотреть детали и выбрать размер до заказа.",
+          "Турист может собрать маршрут из сохранённых мест и выбрать экскурсию в одном городском гиде.",
+          "В магазине одежды выбранный размер виден в корзине, поэтому заказ легко проверить перед оплатой.",
+          "Покупатель выбирает воду по объёму и видит, хватает ли суммы заказа для доставки.",
+          "Клиент может сравнить тарифы агентства и оценить похожие работы до первого разговора с командой.",
         ][i],
         [
-          "A jewellery store with retail and wholesale flows.",
-          "A city guide with local search and excursion booking.",
-          "Fashion storefront with sizing and checkout.",
-          "Bottled water delivery storefront.",
-          "Agency site with services, pricing and case studies.",
+          "Shoppers can save pieces to compare, inspect details and choose a size before ordering.",
+          "Travelers can plan a day around saved places and choose a tour in the same city guide.",
+          "The clothing store shows sizes in the cart so shoppers can check their choices before checkout.",
+          "Customers can filter water by bottle size and see whether their order meets the delivery minimum.",
+          "Clients can compare agency plans and review similar projects before the first call.",
         ][i],
       ),
       "",
@@ -477,6 +477,8 @@ function route() {
     n +
     "</h2><p>" +
     desc +
+    " " +
+    projectExample(k) +
     '</p><div class="actions">' +
     links +
     "</div>" +
@@ -491,13 +493,16 @@ function route() {
         : projectView(k, item[11])) +
     webNotes(k) +
     (a
-      ? "<h3>" +
-        (item[11]?.length === 0
-          ? tr("Сценарий", "Use case")
-          : tr("Задача", "Challenge")) +
-        "</h3><p>" +
-        a +
-        "</p><h3>" +
+      ? (["novamarket", "store", "tutor", "cube"].includes(k)
+          ? "<h3>" +
+            (k === "cube"
+              ? tr("Сценарий", "Use case")
+              : tr("Задача", "Challenge")) +
+            "</h3><p>" +
+            a +
+            "</p>"
+          : "") +
+        "<h3>" +
         (item[11]
           ? tr("Как устроено", "How it works")
           : tr("Мой вклад", "My role")) +

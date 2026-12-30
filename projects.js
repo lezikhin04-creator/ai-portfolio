@@ -29,8 +29,8 @@ function additionalProjects() {
       "ChatGPT App",
       "iOS · Swift · AI",
       tr(
-        "Чат с несколькими моделями, голосовым вводом и разбором документов.",
-        "An AI chat client with multiple models, voice input and document support.",
+        "В чате можно задать вопрос голосом и попросить модель выделить главное из документа прямо на телефоне.",
+        "Ask a question by voice and get the key points from a document on your phone.",
       ),
       tr(
         "Как задать вопрос по документу с телефона и читать ответ по мере генерации?",
@@ -56,8 +56,8 @@ function additionalProjects() {
       "Plant Identifier",
       "iOS · Swift · SwiftData",
       tr(
-        "Определение растения по фотографии с камеры и переход к рекомендациям по уходу.",
-        "Identify a plant from a photo and open its care guide.",
+        "По фотографии можно узнать название растения и сразу посмотреть, как за ним ухаживать.",
+        "Identify a plant from a photo and go straight to its care guide.",
       ),
       tr(
         "Человек фотографирует растение на прогулке. Сеть может пропасть, а снимок — оказаться недостаточно чётким.",
@@ -83,8 +83,8 @@ function additionalProjects() {
       tr("База знаний репетитора", "Tutor knowledge base"),
       "EdTech · Markdown · PowerShell",
       tr(
-        "Локальный сайт курса из 12 занятий. Задания, стартовые файлы и решения собраны по темам.",
-        "A local course site with 12 lessons, starter files and reference solutions.",
+        "Материалы 12 занятий собраны по темам. Преподаватель открывает урок и сразу видит, что выдать ученику.",
+        "All 12 lessons are organized by topic, so the tutor can open a lesson and find the right starter files.",
       ),
       tr(
         "К каждому уроку по frontend нужны план, материалы для ученика и готовый пример для проверки. Когда они лежат в разных папках, легко отправить не ту версию.",
@@ -110,8 +110,8 @@ function additionalProjects() {
       "AnonWave",
       "Node.js · PostgreSQL · Telegram",
       tr(
-        "Анонимный чат в браузере и Telegram с возможностью встретиться снова по взаимному согласию.",
-        "Anonymous web and Telegram chat with mutual opt-in to reconnect.",
+        "В анонимном чате можно продолжить знакомство по взаимному согласию, не раскрывая личные контакты.",
+        "People can reconnect by mutual consent without sharing personal contact details.",
       ),
       tr(
         "Собеседники хотят продолжить знакомство, сохранив личные контакты в тайне. Для этого оба должны подтвердить интерес.",
@@ -138,8 +138,8 @@ function additionalProjects() {
         "CubeSolver",
         "iOS · 3D",
         tr(
-          "Распознавание цветов кубика и пошаговый разбор решения.",
-          "Cube color recognition and a step-by-step solution.",
+          "Приложение показывает, как собрать именно тот кубик, который сейчас в руках у пользователя.",
+          "The app walks users through solving the exact cube they have in hand.",
         ),
         tr(
           "Камера считывает цвета граней. Их можно поправить вручную перед расчётом ходов.",
@@ -155,8 +155,8 @@ function additionalProjects() {
         "Screen Mirroring",
         "iOS · ReplayKit",
         tr(
-          "Передача экрана iPhone на другое устройство.",
-          "Share an iPhone screen with another device.",
+          "Экран iPhone можно показать на большом дисплее, чтобы всей группе было видно презентацию или фотографии.",
+          "Mirror an iPhone to a larger display so everyone can see a presentation or photo album.",
         ),
         tr(
           "Приложение ищет доступные приёмники и проверяет их совместимость.",
@@ -172,8 +172,8 @@ function additionalProjects() {
         "CarPlay",
         "iOS · Navigation",
         tr(
-          "Маршруты, голосовые подсказки и музыка на одном экране.",
-          "Routes, spoken directions and music in one dashboard.",
+          "Карта, голосовые подсказки и музыка собраны вместе, чтобы реже переключаться между приложениями в дороге.",
+          "Maps, spoken directions and music share one dashboard, reducing the need to switch apps on a trip.",
         ),
         tr(
           "На общей панели собраны карта, подсказки по маршруту и плеер.",
@@ -189,8 +189,8 @@ function additionalProjects() {
         "Period Tracker",
         "iOS · HealthKit",
         tr(
-          "Календарь цикла с дневником и синхронизацией с часами.",
-          "Cycle calendar with a diary and watch sync.",
+          "Календарь объединяет отметки с телефона и часов, чтобы историю цикла можно было просмотреть по датам.",
+          "The calendar brings phone and watch entries together in a dated cycle history.",
         ),
         tr(
           "Пользователь отмечает события в календаре и просматривает историю.",
@@ -206,8 +206,8 @@ function additionalProjects() {
         "Blood Pressure",
         "iOS · Swift",
         tr(
-          "Дневник показателей давления с историей и напоминаниями.",
-          "Blood pressure log with history and reminders.",
+          "В дневнике можно найти прошлые измерения давления по дате и сравнить их с последней записью.",
+          "The log lets users find earlier blood pressure readings by date and compare them with the latest entry.",
         ),
         tr(
           "Пользователь сохраняет показатели и просматривает их по датам.",
@@ -400,8 +400,8 @@ function splintCase() {
     "TestSplint",
     "Telegram Mini App · TypeScript",
     tr(
-      "Раскраска по номерам в Telegram. Можно выбрать картину из каталога или превратить свою фотографию в пиксельную мозаику.",
-      "A paint-by-number Telegram Mini App. Pick a picture from the catalog or turn a personal photo into pixel art.",
+      "В Telegram можно превратить любимую фотографию в раскраску по номерам или выбрать готовую картину.",
+      "Turn a favorite photo into a paint-by-number activity in Telegram or pick a picture from the catalog.",
     ),
     "",
     tr(
@@ -433,7 +433,7 @@ function splintFeature() {
   host.className = "splint";
   host.innerHTML = `<div class="pixelStage"><canvas id="sample" role="img" aria-label="${tr("Пиксельный закат над озером", "Pixel sunset over a lake")}"></canvas><div id="swatches" aria-hidden="true"></div></div>
  <div class="pixelInfo"><small>Telegram Mini App · React · Fastify · Sharp</small>
- <h3>TestSplint</h3><p>${tr("Фотография превращается в раскраску по номерам. Чем мельче сетка, тем больше деталей и оттенков можно сохранить.", "Turn a photo into a paint-by-number picture. A finer grid can retain more detail and more colors.")}</p>
+ <h3>TestSplint</h3><p>${tr("Превратите своё фото в раскраску по номерам в Telegram. Выберите крупные клетки для короткой игры или мелкие, чтобы сохранить больше деталей.", "Turn a photo into a paint-by-number picture in Telegram. Choose larger cells for a quick game or smaller ones for more detail.")}</p>
  <div class="switches" role="group" aria-label="${tr("Размер сетки", "Grid size")}">${[32, 48, 64].map((n) => '<button data-size="' + n + '">' + n + " × " + n + "</button>").join("")}</div>
  <div class="sampleText" aria-live="polite"></div>
  <a href="#testsplint" class="readCase">${tr("Как работает API", "How the API works")}${icon("next")}</a></div>`;
@@ -547,4 +547,90 @@ function splintFeature() {
     .querySelectorAll("button")
     .forEach((b) => (b.onclick = () => draw(+b.dataset.size)));
   draw(pixelSize);
+}
+
+function projectExample(key) {
+  const examples = {
+    novamarket: [
+      "Если покупку оплатили деньгами и баллами, помощник показывает обе части отдельно. Оператор может объяснить расчёт без ручной сверки нескольких документов.",
+      "For orders paid with cash and points, the assistant shows each amount separately. The agent can explain the split without cross-checking several documents by hand.",
+    ],
+    builder: [
+      "Например, команда может использовать GitHub и Slack в одном проекте. Владелец проекта выбирает, какие инструменты доступны модели, и управляет ими из одного раздела. Писать код для каждого сервиса не нужно.",
+      "For example, a team can connect GitHub and Slack to the same project. The user chooses which tools the model can use and manages access in one place, without building a custom integration for every service.",
+    ],
+    store: [
+      "Например, можно снизить цену, запустить симуляцию на неделю и проверить, компенсировал ли рост продаж скидку. Так игрок учится планировать закупки и оставлять деньги на следующую поставку.",
+      "For example, lower a price and simulate a week to see whether extra sales offset the discount. Players learn to budget for the next delivery.",
+    ],
+    vector: [
+      "Характеристики появляются рядом с выбранным компонентом. Даже если человек впервые собирает ПК, он может сопоставить название из спецификации с конкретной деталью внутри корпуса.",
+      "Specs appear beside the selected part, so even a first-time builder can match a name on a spec sheet to the component inside the case.",
+    ],
+    buyer: [
+      "Перед оплатой удобно проверить, все ли позиции учтены и на какие реквизиты выставлен счёт. За этими деталями не приходится возвращаться к переписке с менеджером.",
+      "Before paying, the buyer can check for missing items and verify the billing details without searching through messages.",
+    ],
+    Grant: [
+      "Для оптовых клиентов есть отдельный кабинет. Там можно проверить условия программы лояльности и посмотреть сводку продаж для следующей закупки.",
+      "Wholesale buyers get a separate account where they can review loyalty benefits and consult a sales summary when planning their next order.",
+    ],
+    Hurghada: [
+      "Например, можно сохранить ресторан рядом с местом экскурсии и вернуться к нему вечером. Избранное помогает держать планы на день под рукой.",
+      "For example, save a restaurant near a tour stop and return to it at dinner time. Favorites keep the day’s plans within reach.",
+    ],
+    Luxor: [
+      "Если в заказе несколько похожих вещей, покупателю не нужно заново открывать каждую карточку, чтобы сверить размеры.",
+      "When several items look alike, shoppers can confirm each size without reopening every product page.",
+    ],
+    Borovaya: [
+      "Корзина сохраняется между визитами. Если нужно уточнить количество бутылок у коллег, заказ можно закончить позже, сохранив уже выбранные позиции.",
+      "The cart persists between visits. Someone ordering for an office can check quantities with colleagues and finish later without starting over.",
+    ],
+    Lookscout: [
+      "Если понравился конкретный проект, его можно взять за ориентир для заявки. Так проще объяснить команде, какой результат нужен и какие услуги стоит обсудить.",
+      "A client can use a specific project as a reference when writing the inquiry. That gives the team a concrete starting point for discussing scope.",
+    ],
+    chatgpt: [
+      "Текст из вложения не нужно копировать вручную. Пока модель готовит полный ответ, пользователь уже может читать первые выводы.",
+      "The app extracts the attachment text, so there is no need to copy it by hand. The first findings appear while the rest of the reply is still being generated.",
+    ],
+    plant: [
+      "Если на прогулке пропала связь, снимок встанет в очередь. Пользователю не придётся возвращаться к растению, чтобы повторить запрос.",
+      "If connectivity drops during a walk, the app queues the photo. The user can get the result later without going back to photograph the plant again.",
+    ],
+    tutor: [
+      "При подготовке к новому занятию можно взять за основу прошлый проект и изменить задание под уровень группы.",
+      "When preparing for a new class, the tutor can reuse a previous project and adapt the assignment to the group’s level.",
+    ],
+    anonwave: [
+      "После разговора на сайте или в Telegram можно выбрать «Ещё увидимся». Это позволяет вернуться к беседе позже, даже если собеседники не обменялись именами и телефонами.",
+      "After a conversation on the web or Telegram, participants can opt to meet again. They can return to the conversation later without exchanging names or phone numbers.",
+    ],
+    cube: [
+      "Вместо поиска похожей комбинации в видеоуроках можно отсканировать грани и повторять повороты за 3D-моделью. Для тренировки скорости есть таймер.",
+      "Instead of hunting for a matching tutorial, users can scan the faces and follow the 3D moves. A timer helps them practice speed.",
+    ],
+    mirror: [
+      "Встречу можно провести с телефона, не пересылая файлы на чужой компьютер. Проверка совместимости помогает заранее выбрать подходящий приёмник.",
+      "Presenters can use their phones without transferring files to someone else’s computer. A compatibility check helps identify a suitable receiver.",
+    ],
+    car: [
+      "Голосовые подсказки позволяют следить за маршрутом на слух. Заранее сохранённые карты пригодятся на участках со слабой связью.",
+      "Spoken directions let people follow the route by ear. Saved maps are useful on stretches with poor reception.",
+    ],
+    period: [
+      "Отметку можно сделать на часах, а позже на телефоне сравнить записи за несколько месяцев. Восстанавливать даты по памяти не приходится.",
+      "Users can log an event on their watch and compare several months of entries on their phone without having to recall dates from memory.",
+    ],
+    pressure: [
+      "Напоминания помогают вести записи регулярно. Перед приёмом у врача можно открыть историю за нужный период без поиска записей в разных заметках.",
+      "Reminders help users keep a regular log. Before an appointment, they can pull up readings for the relevant dates without searching through scattered notes.",
+    ],
+    testsplint: [
+      "Для короткого перерыва подойдёт крупная сетка, а для детальной работы — мелкая. Прогресс сохраняется, поэтому картину можно раскрашивать по несколько минут в день.",
+      "A coarse grid works well for a short break, while a finer grid preserves more detail. Saved progress makes it easy to color for a few minutes at a time.",
+    ],
+  };
+  return examples[key]?.[en ? 1 : 0] ?? "";
 }
