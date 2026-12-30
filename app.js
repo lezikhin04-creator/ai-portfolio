@@ -486,6 +486,7 @@ function route() {
       tr("Разбор возврата по шагам", "Walk through a refund") +
       icon("next") +
       "</button>";
+    controls.insertAdjacentHTML("beforeend", link("GitHub",git+"/novamarket-rag"));
     id("tour").onclick = () =>
       showGallery("ask", ["ask", "result", "citation"]);
   } else if (k === "builder") {
