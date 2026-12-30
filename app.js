@@ -238,7 +238,7 @@ function render() {
   document.documentElement.lang = en ? "en" : "ru";
   let name = tr("Владислав Лезихин", "Vladislav Lezikhin");
   document.title = name + " — AI Engineer";
-  data = [...projects(), ...additionalProjects()];
+  data = [...projects(), ...additionalProjects(), splintCase()];
   id("nav").innerHTML =
     '<a href="#projects">' +
     tr("Проекты", "Projects") +
@@ -269,67 +269,109 @@ function render() {
   id("projects").innerHTML =
     '<div class="heading"><h2>' +
     tr("Избранные проекты", "Selected projects") +
-    '</h2><span>06</span></div><div class="grid">' +
+    '</h2><span>07</span></div><div class="grid">' +
     [...data.slice(0, 3), ...data.slice(10, 13)].map(card).join("") +
     "</div>";
+  splintFeature();
   bridge();
   id("library").innerHTML =
     '<div class="heading"><h2>' +
     tr("Ещё приложения", "More applications") +
     "</h2></div>" +
-    data.slice(13).map(compact).join("");
+    data.slice(13, -1).map(compact).join("");
   id("other").innerHTML =
     '<div class="heading"><h2>' +
     tr("Веб-разработка", "Web development") +
     "</h2>" +
-    link(tr("Все сайты", "All sites"), base + "portfolio/") +
+    '<a href="' +
+    base +
+    'portfolio/#top">' +
+    tr("Все сайты", "All sites") +
+    icon("next") +
+    "</a>" +
     '</div><div class="grid extra">' +
     data.slice(3, 6).map(card).join("") +
     "</div><details><summary>" +
-    tr("Ещё 4 проекта", "4 more projects") +
+    '<span class="expand">' +
+    tr("Показать ещё 4 проекта", "Show 4 more projects") +
+    '</span><span class="collapse">' +
+    tr("Свернуть проекты", "Show fewer projects") +
+    "</span>" +
     icon("plus") +
     '</summary><div class="grid extra">' +
     data.slice(6, 10).map(card).join("") +
     "</div></details>";
   if (expanded) $("details").open = true;
-  let rows = [
+  const rows = [
     [
+      "Frontend",
+      "Middle Frontend Developer",
+      tr(
+        "Собираю адаптивные интерфейсы на React и TypeScript. Разбиваю экраны на компоненты, подключаю REST API и продумываю состояния загрузки, ошибок и пустых списков.",
+        "I build responsive interfaces with React and TypeScript. I split screens into components, connect REST APIs and handle loading, errors and empty states.",
+      ),
+    ],
+    [
+      "iOS",
+      tr("Мобильная разработка", "Mobile development"),
+      tr(
+        "Создаю и дорабатываю приложения на Swift с помощью ИИ. В ChatGPT App работал с потоковыми ответами моделей, в Plant Identifier — со сценарием распознавания по фото.",
+        "I build and extend Swift apps with AI assistance. My projects include streaming model replies in ChatGPT App and photo identification in Plant Identifier.",
+      ),
+    ],
+    [
+      "AI",
+      tr("ИИ и интеграции", "AI and integrations"),
+      tr(
+        "Настраиваю инструменты для ИИ-агентов через MCP и API. В NovaMarket связал поиск по документам с данными заказа, в In App Builder занимался подключением 183 интеграций.",
+        "I connect agent tools through MCP and APIs. In NovaMarket I linked document search to order data. In App Builder I worked on connecting 183 integrations.",
+      ),
+    ],
+    [
+      "Product",
       tr("Анализ и проектирование", "Research and planning"),
       tr(
-        "Работаю по готовому ТЗ или составляю его сам. Тестирую продукты конкурентов, описываю сценарии пользователей и готовлю спецификации.",
-        "I work from a brief or write my own. I test competing products, map user flows and write specifications.",
+        "Работаю по готовому ТЗ или составляю его сам. Сравниваю продукты конкурентов, описываю путь пользователя и определяю критерии приёмки до начала разработки.",
+        "I work from a brief or write it myself. I test competing products, map user flows and define acceptance criteria before development.",
       ),
     ],
     [
-      tr("ИИ и инфраструктура", "AI and infrastructure"),
+      "QA",
+      tr("Проверка качества", "Quality assurance"),
       tr(
-        "Настраиваю среду для ИИ-агентов, подключаю навыки, MCP и API. Проверяю поиск по документам на обычных запросах, опечатках и вопросах за пределами базы.",
-        "I configure AI agents with skills, MCP and APIs. I test document search with common queries, typos and out-of-scope questions.",
+        "Тестирую бизнес-логику и REST API, разбираю логи и пишу тест-кейсы. Для поиска по базе знаний проверяю опечатки, разговорные вопросы и запросы без подходящего ответа.",
+        "I test business logic and REST APIs, review logs and write test cases. For document search I check typos, informal questions and requests with no supported answer.",
       ),
     ],
     [
-      "Middle Frontend · iOS",
+      "EdTech",
+      tr("Преподавание", "Teaching"),
       tr(
-        "Самостоятельно создаю и дорабатываю приложения с помощью ИИ. Среди проектов — ChatGPT App с потоковыми ответами Gemini и Anthropic и Plant Identifier с распознаванием растений по фото.",
-        "I build and extend applications independently with AI. Projects include ChatGPT App with streaming Gemini and Anthropic responses and Plant Identifier with photo-based plant recognition.",
-      ),
-    ],
-    [
-      tr("Тестирование и обучение", "QA and teaching"),
-      tr(
-        "Проверяю бизнес-логику, читаю логи, тестирую REST API. Преподаю Scratch и frontend. Подготовил курс из 12 занятий с проектами и эталонными решениями.",
-        "I verify business logic, inspect logs and test REST APIs. I teach Scratch and frontend development and prepared a 12-lesson course with projects and reference solutions.",
+        "Преподаю Scratch и frontend. Для курса из 12 занятий собрал локальную базу знаний с учебными проектами, стартовыми файлами и решениями для разбора.",
+        "I teach Scratch and frontend development. For a 12-lesson course I built a local knowledge base with hands-on projects, starter files and reference solutions.",
       ),
     ],
   ];
   id("about").innerHTML =
     "<h2>" +
     tr("Опыт и подход", "How I work") +
-    "</h2><div>" +
+    '</h2><div class="skills">' +
     rows
-      .map(([a, b]) => "<article><h3>" + a + "</h3><p>" + b + "</p></article>")
+      .map(
+        ([tag, title, text], i) =>
+          "<article><small>0" +
+          (i + 1) +
+          " / " +
+          tag +
+          "</small><h3>" +
+          title +
+          "</h3><p>" +
+          text +
+          "</p></article>",
+      )
       .join("") +
     "</div>";
+
   id("contacts").innerHTML =
     "<h2>" +
     tr("Связаться со мной", "Get in touch") +
@@ -486,7 +528,10 @@ function route() {
       tr("Разбор возврата по шагам", "Walk through a refund") +
       icon("next") +
       "</button>";
-    controls.insertAdjacentHTML("beforeend", link("GitHub",git+"/novamarket-rag"));
+    controls.insertAdjacentHTML(
+      "beforeend",
+      link("GitHub", git + "/novamarket-rag"),
+    );
     id("tour").onclick = () =>
       showGallery("ask", ["ask", "result", "citation"]);
   } else if (k === "builder") {
@@ -498,11 +543,25 @@ function route() {
       ) +
       "</small>";
   }
-  if (item[11] && k !== "anonwave" && k !== "tutor")
+  if (item[11] && k !== "anonwave" && k !== "tutor" && k !== "testsplint")
     controls.innerHTML =
       "<small>" +
       tr("iOS · Закрытый исходный код", "iOS · Private source code") +
       "</small>";
+  if (k === "testsplint")
+    controls.innerHTML =
+      "<small>" +
+      tr(
+        "Прототип · закрытый исходный код",
+        "Prototype · private source code",
+      ) +
+      "</small>";
+  if (k === "anonwave")
+    controls.innerHTML = link(
+      tr("Пример взаимного выбора", "Mutual consent demo"),
+      base + "anonwave-demo/",
+      "btn",
+    );
   id("exit").onclick = closeCase;
   id("swap").onclick = language;
   if (!detail.open) {
@@ -528,7 +587,7 @@ function closeCase() {
 document.addEventListener("click", (e) => {
   let node = e.target.closest("[data-zoom]");
   if (node) showGallery(node.dataset.zoom);
-  let a = e.target.closest(".card,.projectRow");
+  let a = e.target.closest(".card,.projectRow,.readCase");
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
     e.preventDefault();
     history.pushState({ case: true }, "", a.hash);

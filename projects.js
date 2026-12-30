@@ -392,3 +392,159 @@ function projectView(k, steps) {
     "</div>"
   );
 }
+
+// Independent browser illustration of a color-by-number grid.
+function splintCase() {
+  return [
+    "testsplint",
+    "TestSplint",
+    "Telegram Mini App · TypeScript",
+    tr(
+      "Раскраска по номерам в Telegram. Можно выбрать картину из каталога или превратить свою фотографию в пиксельную мозаику.",
+      "A paint-by-number Telegram Mini App. Pick a picture from the catalog or turn a personal photo into pixel art.",
+    ),
+    "",
+    tr(
+      "Как превратить фотографию с тысячами оттенков в раскраску, которую удобно заполнять на небольшом экране и продолжать позже?",
+      "How do you turn a photo with thousands of shades into a grid that is easy to color on a phone and resume later?",
+    ),
+    tr(
+      "Интерфейс на React и TypeScript работает внутри Telegram. Пользователь выбирает квадратный фрагмент JPEG, PNG или WebP. API на Node.js и Fastify передаёт файл отдельному процессу. Библиотека Sharp подготавливает изображение, а алгоритм группирует близкие оттенки и присваивает каждой клетке номер цвета.",
+      "The React and TypeScript interface runs inside Telegram. The user crops a square from a JPEG, PNG or WebP file. A Node.js and Fastify API passes it to an isolated worker. Sharp prepares the image, then the algorithm groups similar colors and assigns a palette number to each cell.",
+    ),
+    tr(
+      "Для сетки 32 × 32 доступны до 10 цветов, для 48 × 48 — до 14, а для 64 × 64 — до 18. Приложение рисует сетку на Canvas. Сервер проверяет прогресс и сохраняет его в PostgreSQL. Готовая работа попадает в личную коллекцию.",
+      "A 32 × 32 grid supports up to 10 colors, 48 × 48 up to 14 and 64 × 64 up to 18. The app renders the grid on Canvas. The server validates progress and stores it in PostgreSQL. Completed pictures go into a personal collection.",
+    ),
+    [],
+    "",
+    null,
+    [
+      tr("Фотография", "Photo"),
+      tr("Кадрирование", "Square crop"),
+      tr("Сетка и палитра", "Grid and palette"),
+      tr("Раскраска", "Color by number"),
+    ],
+  ];
+}
+let pixelSize = 48;
+function splintFeature() {
+  const host = document.createElement("div");
+  host.className = "splint";
+  host.innerHTML = `<div class="pixelStage"><canvas id="sample" role="img" aria-label="${tr("Пиксельный закат над озером", "Pixel sunset over a lake")}"></canvas><div id="swatches" aria-hidden="true"></div></div>
+ <div class="pixelInfo"><small>Telegram Mini App · React · Fastify · Sharp</small>
+ <h3>TestSplint</h3><p>${tr("Фотография превращается в раскраску по номерам. Чем мельче сетка, тем больше деталей и оттенков можно сохранить.", "Turn a photo into a paint-by-number picture. A finer grid can retain more detail and more colors.")}</p>
+ <div class="switches" role="group" aria-label="${tr("Размер сетки", "Grid size")}">${[32, 48, 64].map((n) => '<button data-size="' + n + '">' + n + " × " + n + "</button>").join("")}</div>
+ <div class="sampleText" aria-live="polite"></div>
+ <a href="#testsplint" class="readCase">${tr("Как работает API", "How the API works")}${icon("next")}</a></div>`;
+  id("projects").append(host);
+  const canvas = id("sample"),
+    ctx = canvas.getContext("2d");
+  const colors = [
+    "#302445",
+    "#46305e",
+    "#623970",
+    "#83416f",
+    "#b0506c",
+    "#de6260",
+    "#fa8051",
+    "#ffab5c",
+    "#ffcf79",
+    "#ffe4a0",
+    "#fff4ca",
+    "#b85a66",
+    "#854365",
+    "#5b3a59",
+    "#332847",
+    "#221d35",
+    "#17192b",
+    "#10121d",
+  ];
+  function draw(n) {
+    pixelSize = n;
+    canvas.width = canvas.height = n;
+    const palette = {
+      32: [0, 2, 4, 6, 8, 10, 12, 14, 16, 17],
+      48: [0, 1, 2, 4, 5, 6, 7, 8, 10, 12, 13, 14, 16, 17],
+      64: colors.map((_, i) => i),
+    }[n];
+    const put = (x, y, k) => {
+      ctx.fillStyle =
+        colors[
+          palette.reduce((a, b) => (Math.abs(a - k) < Math.abs(b - k) ? a : b))
+        ];
+      ctx.fillRect(x, y, 1, 1);
+    };
+    for (let j = 0; j < n; j++)
+      for (let i = 0; i < n; i++) {
+        const x = (i + 0.5) / n,
+          y = (j + 0.5) / n;
+        let k = Math.floor(2 + 10 * y);
+        if (
+          y < 0.29 &&
+          Math.sin(i * 101.17 + j * 39.31 + i * j * 4.13) > 0.99965
+        )
+          k = 9;
+        if (Math.hypot(x - 0.61, y - 0.37) < 0.154) k = y < 0.34 ? 10 : 9;
+        if (y > 0.46 + 0.09 * Math.cos(x * 9 + 1) + 0.025 * Math.sin(x * 31))
+          k = 12;
+        if (y > 0.51 + 0.085 * Math.sin(x * 11 - 2) + 0.02 * Math.cos(x * 24))
+          k = 14;
+        if (y > 0.59) {
+          const wave = Math.sin(37 * j + i * 0.8) + Math.sin(125 * j - i * 0.3);
+          k =
+            Math.abs(x - 0.61) < (0.13 + 0.065 * wave) * (1.4 - y)
+              ? wave > 0.55
+                ? 9
+                : 7
+              : Math.floor(11 + 7 * (y - 0.59) + wave * 0.65);
+        }
+        if (y > 0.7 + 0.3 * Math.sin(x * 3.75) - 0.1 * Math.cos(x * 5)) k = 16;
+        if (y > 0.93 + 0.06 * Math.sin(x * 10) - x * 0.11) k = 17;
+        put(i, j, k);
+      }
+    for (const [x, y, h] of [
+      [0.04, 0.72, 0.37],
+      [0.15, 0.83, 0.48],
+      [0.26, 0.88, 0.34],
+      [0.35, 0.95, 0.28],
+      [0.86, 0.76, 0.27],
+      [0.95, 0.72, 0.41],
+      [0.76, 0.9, 0.21],
+    ]) {
+      let cx = Math.round(x * n),
+        top = Math.round((y - h) * n);
+      for (let row = 0; row < h * n; row++) {
+        const rise = row / (n * h);
+        const w = Math.floor(
+          n * h * (0.03 + rise * 0.19) * (1 - (((1 - rise) * 4) % 1) * 0.53),
+        );
+        for (let i = -w; i <= w; i++) put(cx + i, top + row, 17);
+      }
+    }
+    id("swatches").innerHTML = palette
+      .map((k) => '<span style="background:' + colors[k] + '"></span>')
+      .join("");
+    host
+      .querySelectorAll("button")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", String(+b.dataset.size === n)),
+      );
+    host.querySelector(".sampleText").textContent = tr(
+      "Пример сетки · " +
+        (n * n).toLocaleString("ru") +
+        " клеток · до " +
+        palette.length +
+        " цветов",
+      "Sample grid · " +
+        (n * n).toLocaleString("en") +
+        " cells · up to " +
+        palette.length +
+        " colors",
+    );
+  }
+  host
+    .querySelectorAll("button")
+    .forEach((b) => (b.onclick = () => draw(+b.dataset.size)));
+  draw(pixelSize);
+}
