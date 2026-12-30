@@ -295,7 +295,7 @@ function bridge() {
   const variants = [
     [
       tr("Текст", "Text"),
-      ["OpenAI API", "AI Bridge", "OD Router", "GLM"],
+      ["OpenAI API", "AI Bridge", "Router", "GLM"],
       tr(
         "Чат уже умеет отправлять запросы к GPT. Через роутер текст может сгенерировать GLM, а приложение получит ответ в формате OpenAI. Тот же принцип работает с форматами Claude и Gemini.",
         "A chat app already speaks the GPT API. The router can send the request to GLM and return its reply in OpenAI format. The same principle applies to Claude and Gemini formats.",
@@ -329,7 +329,7 @@ function bridge() {
     ],
   ];
   id("bridge").innerHTML =
-    `<div class="bridgePanel"><div class="bridgeIntro"><small>${tr("ИИ-инфраструктура", "AI infrastructure")}</small><h2>OD Router <em>+</em> AI Bridge</h2><p>${tr("Я участвовал в разработке единого API для приложений. AI Bridge принимает запросы на обработку текста, изображений и голоса. OD Router направляет запрос к подходящей модели.", "I contributed to a shared API for apps. AI Bridge accepts text, image and voice requests. OD Router sends them to the appropriate model.")}</p><p>${tr("Для типовых задач можно выбрать модель с более низкой ценой за токен и сохранить существующий код чата.", "For routine tasks, a model with a lower price per token can reduce costs while keeping the existing chat code.")}</p></div>
+    `<div class="bridgePanel"><div class="bridgeIntro"><small>${tr("ИИ-инфраструктура", "AI infrastructure")}</small><h2>Router <em>+</em> AI Bridge</h2><p>${tr("Я участвовал в разработке единого API для приложений. AI Bridge принимает запросы на обработку текста, изображений и голоса. Маршрутизатор направляет запрос к подходящей модели.", "I contributed to a shared API for apps. AI Bridge accepts text, image and voice requests. The router sends them to the appropriate model.")}</p><p>${tr("Для типовых задач можно выбрать модель с более низкой ценой за токен и сохранить существующий код чата.", "For routine tasks, a model with a lower price per token can reduce costs while keeping the existing chat code.")}</p></div>
  <div class="flow"><div class="switches" role="group" aria-label="${tr("Сценарии API", "API scenarios")}">${variants.map(([title], i) => '<button type="button" aria-pressed="' + (i === channel) + '">' + title + "</button>").join("")}</div>
  <div aria-live="polite" id="path"></div></div></div>`;
   const btns = id("bridge").querySelectorAll("button");

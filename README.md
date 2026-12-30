@@ -9,7 +9,7 @@
 - [NovaMarket](https://lezikhin04-creator.github.io/ai-portfolio/#novamarket) — поиск по регламентам и проверка заказа. [Исходный код](https://github.com/lezikhin04-creator/novamarket-rag).
 - [In App Builder](https://lezikhin04-creator.github.io/ai-portfolio/#builder) — 183 интеграции для конструктора приложений.
 - [ChatGPT App](https://lezikhin04-creator.github.io/ai-portfolio/#chatgpt) — чат с обработкой документов.
-- [OD Router и AI Bridge](https://lezikhin04-creator.github.io/ai-portfolio/#bridge) — схема работы единого API.
+- [Router и AI Bridge](https://lezikhin04-creator.github.io/ai-portfolio/#bridge) — схема работы единого API.
 - [От ларька до сети](https://lezikhin04-creator.github.io/ai-portfolio/#store) — разработка игры с ИИ.
 
 ## Запуск
