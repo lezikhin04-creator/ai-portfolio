@@ -1196,3 +1196,10 @@ main > #bridge {
     font-size: 15px;
   }
 }
+
+.qa-proof{display:flex;gap:24px;align-items:center;justify-content:space-between;border:1px solid #ffffff20;border-radius:18px;padding:clamp(20px,3vw,36px);margin-top:20px;background:#111113;scroll-margin-top:96px}
+.qa-proof small{color:#ff924e;letter-spacing:.11em}
+.qa-proof h3{margin:12px 0;font-size:clamp(20px,2vw,26px)}
+.qa-proof p{max-width:68ch;line-height:1.6;color:#c6c6cc;margin:0}
+.qa-proof .btn{flex-shrink:0}
+@media(max-width:780px){.qa-proof{flex-direction:column;align-items:flex-start}}

@@ -372,6 +372,11 @@ function render() {
       .join("") +
     "</div>";
 
+  id("about").insertAdjacentHTML("beforeend",
+    '<article id="qa" class="qa-proof"><div><small>QA / NOVAMARKET</small><h3>' +
+    tr("Когда HTTP 200 скрывает ошибку", "When HTTP 200 hides an error") +
+    '</h3><p>' + tr("Проверил API и мобильную форму. Семь проверок прошли. В восьмой сервис вернул HTTP 200 для пустого объекта со статусом invalid. Описал, как воспроизвести расхождение и что уточнить в контракте API.", "I tested the API and mobile form. Seven checks passed. In the eighth, an empty object returned HTTP 200 with an invalid status. I documented the steps and the contract decision this raises.") +
+    '</p></div>' + link(tr("Тесты и отчёт", "Tests and report"), "https://github.com/lezikhin04-creator/qa-portfolio", "btn") + "</article>");
   id("contacts").innerHTML =
     "<h2>" +
     tr("Связаться со мной", "Get in touch") +
